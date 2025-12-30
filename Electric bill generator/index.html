@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Electric Bill Estimator — BD (Premium)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <button id="modeToggle" class="mode-btn" aria-pressed="false">🌙</button>
+
+  <div class="app-shell">
+    <!-- Left column: inputs -->
+    <aside class="panel left-panel">
+      <div class="brand">
+        <!-- using the uploaded image path as icon -->
+        <img src="/mnt/data/24b54b04-68e5-4983-b40b-3311e04b4af8.png" alt="logo" class="brand-logo" />
+        <div class="brand-text">
+          <h2>Electric Bill Estimator — BD</h2>
+          <p class="muted">Premium UI · Auto-watt values · Configurable tariff slabs</p>
+        </div>
+      </div>
+
+      <div class="card input-card">
+        <div class="row">
+          <label>Month days</label>
+          <select id="monthSelect" class="control">
+            <option value="31">January — 31</option>
+            <option value="28">February — 28</option>
+            <option value="31">March — 31</option>
+            <option value="30">April — 30</option>
+            <option value="31">May — 31</option>
+            <option value="30">June — 30</option>
+            <option value="31">July — 31</option>
+            <option value="31">August — 31</option>
+            <option value="30">September — 30</option>
+            <option value="31">October — 31</option>
+            <option value="30">November — 30</option>
+            <option value="31">December — 31</option>
+          </select>
+        </div>
+
+        <div class="row two-col">
+          <div>
+            <label>Appliance</label>
+            <select id="applianceSelect" class="control"></select>
+          </div>
+          <div>
+            <label>Watt (auto)</label>
+            <input id="wattInput" class="control" type="number" min="0" />
+          </div>
+        </div>
+
+        <div class="row two-col">
+          <div>
+            <label>Hours / day</label>
+            <input id="hourInput" class="control" type="number" min="0" step="0.1" placeholder="e.g. 5" />
+          </div>
+          <div>
+            <label>Quantity</label>
+            <input id="qtyInput" class="control" type="number" min="1" value="1" />
+          </div>
+        </div>
+
+        <div class="row buttons-row">
+          <button id="addDeviceBtn" class="btn primary">Add Appliance</button>
+          <button id="clearAllBtn" class="btn ghost">Clear All</button>
+        </div>
+
+        <div class="appliance-table-wrap">
+          <table id="deviceTable" class="appliance-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Watt</th>
+                <th>H/day</th>
+                <th>Qty</th>
+                <th>kWh/mo</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="slab-editor">
+          <label>Tariff (configurable — format: min-max:rate, comma-separated)</label>
+          <input id="tariffInput" class="control" type="text" value="0-75:4.5,76-200:5.26,201-300:8.5,301-9999:10" />
+          <small class="muted">Tip: Edit slabs (min-max:rate). App applies progressive slab billing automatically.</small>
+        </div>
+
+        <div class="row bottom-row">
+          <button id="calcBtn" class="btn calc">Calculate Bill</button>
+          <div class="month-days">Month days: <span id="monthDays">30</span></div>
+        </div>
+
+        <p class="built">Built for portfolio — premium UI with editable Bangladesh tariff slabs.</p>
+      </div>
+    </aside>
+
+    <!-- Right column: results -->
+    <main class="panel right-panel">
+      <div class="card summary-card">
+        <div class="summary-left">
+          <div class="big-value" id="totalUnits">0 kWh</div>
+          <div class="muted small">Estimated monthly energy consumption</div>
+        </div>
+        <div class="summary-right">
+          <div class="big-value bill" id="estimatedBill">৳0</div>
+          <div class="muted small">Estimated monthly bill</div>
+        </div>
+      </div>
+
+      <div class="card breakdown-card">
+        <h3>Breakdown</h3>
+        <div id="breakdownList" class="breakdown-list">
+          <p class="muted">No appliances yet — add appliances to see breakdown.</p>
+        </div>
+      </div>
+
+      <div class="card tips-card">
+        <h3>Tips to reduce consumption</h3>
+        <ul>
+          <li>Use LED lights instead of incandescent/CFL bulbs.</li>
+          <li>Set AC to 24–26°C and use fans together.</li>
+          <li>Unplug chargers and devices when not in use.</li>
+          <li>Opt for energy-efficient refrigerators and washing cycles.</li>
+        </ul>
+
+        <div class="export-row">
+          <button id="exportCsvBtn" class="btn primary small">Export CSV</button>
+          <button id="saveLocalBtn" class="btn ghost small">Save (local)</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
